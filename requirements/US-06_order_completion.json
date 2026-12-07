@@ -1,0 +1,61 @@
+
+[
+  {
+    "id": "US-06",
+    "feature": "Order Completion",
+    "title": "Complete Customer Order",
+    "description": "Allow customers to review their order and complete the checkout process.",
+    "priority": "High",
+    "user_story": "As a customer, I want to review and confirm my order so that I can complete my purchase.",
+    "preconditions": [
+      "The user is logged in.",
+      "The shopping cart contains at least one product.",
+      "The user has entered valid checkout information.",
+      "The checkout overview page is displayed."
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC-01",
+        "description": "The overview page displays the selected products."
+      },
+      {
+        "id": "AC-02",
+        "description": "The overview page displays the correct item prices."
+      },
+      {
+        "id": "AC-03",
+        "description": "The subtotal is calculated correctly."
+      },
+      {
+        "id": "AC-04",
+        "description": "The displayed tax and total are calculated correctly."
+      },
+      {
+        "id": "AC-05",
+        "description": "The user can cancel the order before completion."
+      },
+      {
+        "id": "AC-06",
+        "description": "Selecting Finish completes the order."
+      },
+      {
+        "id": "AC-07",
+        "description": "A confirmation message is displayed after successful completion."
+      },
+      {
+        "id": "AC-08",
+        "description": "The completed order leaves the cart empty."
+      }
+    ],
+    "business_rules": [
+      "The order total must equal the subtotal plus applicable tax.",
+      "The order must contain the products selected by the customer.",
+      "An order is completed only after the user selects Finish.",
+      "The cart must be cleared after successful completion."
+    ],
+    "test_data": {
+      "sample_product": "Sauce Labs Backpack",
+      "quantity": 1
+    }
+  }
+]

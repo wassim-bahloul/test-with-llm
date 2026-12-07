@@ -1,0 +1,58 @@
+
+[
+  {
+    "id": "US-02",
+    "feature": "Product Catalog and Sorting",
+    "title": "Browse Products",
+    "description": "Allow authenticated customers to view and sort available products.",
+    "priority": "High",
+    "user_story": "As a customer, I want to browse and sort products so that I can easily find items I want to buy.",
+    "preconditions": [
+      "The user is successfully logged in.",
+      "The products page is displayed."
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC-01",
+        "description": "The products page displays the available products."
+      },
+      {
+        "id": "AC-02",
+        "description": "Each product displays its name, image, description and price."
+      },
+      {
+        "id": "AC-03",
+        "description": "Products can be sorted by name in ascending order."
+      },
+      {
+        "id": "AC-04",
+        "description": "Products can be sorted by name in descending order."
+      },
+      {
+        "id": "AC-05",
+        "description": "Products can be sorted by price from low to high."
+      },
+      {
+        "id": "AC-06",
+        "description": "Products can be sorted by price from high to low."
+      },
+      {
+        "id": "AC-07",
+        "description": "Changing the sorting option updates the product order correctly."
+      }
+    ],
+    "business_rules": [
+      "Only authenticated users can access the products page.",
+      "Product prices must be displayed correctly.",
+      "Sorting must follow the selected sorting criterion."
+    ],
+    "test_data": {
+      "sorting_options": [
+        "Name (A to Z)",
+        "Name (Z to A)",
+        "Price (low to high)",
+        "Price (high to low)"
+      ]
+    }
+  }
+]

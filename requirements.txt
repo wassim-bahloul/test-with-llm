@@ -1,0 +1,7 @@
+selenium
+pytest
+pytest-html
+pytest-xdist
+google-genai
+python-dotenv
+pydantic

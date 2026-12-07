@@ -1,0 +1,52 @@
+
+[
+  {
+    "id": "US-01",
+    "feature": "User Authentication",
+    "title": "Customer Login",
+    "description": "Allow customers to access the application using their credentials.",
+    "priority": "High",
+    "user_story": "As a registered customer, I want to log in so that I can access and buy products.",
+    "preconditions": [
+      "The application is accessible.",
+      "The user is on the login page."
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC-01",
+        "description": "Valid credentials redirect the user to the products page."
+      },
+      {
+        "id": "AC-02",
+        "description": "An incorrect password displays an error message."
+      },
+      {
+        "id": "AC-03",
+        "description": "An empty username displays a required-field error."
+      },
+      {
+        "id": "AC-04",
+        "description": "An empty password displays a required-field error."
+      },
+      {
+        "id": "AC-05",
+        "description": "A locked-out user cannot log in."
+      },
+      {
+        "id": "AC-06",
+        "description": "An unknown username cannot access the application."
+      }
+    ],
+    "business_rules": [
+      "Username and password are mandatory.",
+      "Locked-out users must always be rejected.",
+      "Only valid credentials can access the products page."
+    ],
+    "test_data": {
+      "valid_username": "standard_user",
+      "locked_username": "locked_out_user",
+      "invalid_username": "unknown_user",
+      "invalid_password": "wrong_password"
+    }
+  }
+]

@@ -1,0 +1,59 @@
+
+[
+  {
+    "id": "US-04",
+    "feature": "Shopping Cart",
+    "title": "Manage Shopping Cart",
+    "description": "Allow customers to add, remove and review products in their shopping cart.",
+    "priority": "High",
+    "user_story": "As a customer, I want to manage my shopping cart so that I can prepare my purchase.",
+    "preconditions": [
+      "The user is logged in.",
+      "The products page is displayed."
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC-01",
+        "description": "The user can add a product to the cart."
+      },
+      {
+        "id": "AC-02",
+        "description": "The cart icon displays the correct item count."
+      },
+      {
+        "id": "AC-03",
+        "description": "The selected product appears in the cart."
+      },
+      {
+        "id": "AC-04",
+        "description": "The user can add multiple different products."
+      },
+      {
+        "id": "AC-05",
+        "description": "The user can remove a product from the cart."
+      },
+      {
+        "id": "AC-06",
+        "description": "The cart count updates correctly after adding or removing products."
+      },
+      {
+        "id": "AC-07",
+        "description": "The cart displays the correct product names and prices."
+      },
+      {
+        "id": "AC-08",
+        "description": "The user can continue shopping after viewing the cart."
+      }
+    ],
+    "business_rules": [
+      "The cart must reflect the products selected by the user.",
+      "Removing a product must update the cart count.",
+      "The cart must not display products that have been removed."
+    ],
+    "test_data": {
+      "product_1": "Sauce Labs Backpack",
+      "product_2": "Sauce Labs Bike Light",
+      "product_3": "Sauce Labs Bolt T-Shirt"
+    }
+  }
+]

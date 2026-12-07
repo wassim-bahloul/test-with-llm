@@ -1,0 +1,58 @@
+
+[
+  {
+    "id": "US-05",
+    "feature": "Checkout Information",
+    "title": "Enter Customer Information",
+    "description": "Allow customers to provide the information required to continue checkout.",
+    "priority": "High",
+    "user_story": "As a customer, I want to enter my personal information so that I can complete my purchase.",
+    "preconditions": [
+      "The user is logged in.",
+      "The shopping cart contains at least one product.",
+      "The user has opened the cart and selected checkout."
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC-01",
+        "description": "The checkout information page is displayed."
+      },
+      {
+        "id": "AC-02",
+        "description": "The user can enter a first name, last name and postal code."
+      },
+      {
+        "id": "AC-03",
+        "description": "Valid information allows the user to continue."
+      },
+      {
+        "id": "AC-04",
+        "description": "An empty first name displays a validation error."
+      },
+      {
+        "id": "AC-05",
+        "description": "An empty last name displays a validation error."
+      },
+      {
+        "id": "AC-06",
+        "description": "An empty postal code displays a validation error."
+      },
+      {
+        "id": "AC-07",
+        "description": "The user can cancel checkout and return to the previous page."
+      }
+    ],
+    "business_rules": [
+      "First name is mandatory.",
+      "Last name is mandatory.",
+      "Postal code is mandatory.",
+      "Checkout cannot continue while required information is missing."
+    ],
+    "test_data": {
+      "valid_first_name": "John",
+      "valid_last_name": "Smith",
+      "valid_postal_code": "10001",
+      "empty_value": ""
+    }
+  }
+]

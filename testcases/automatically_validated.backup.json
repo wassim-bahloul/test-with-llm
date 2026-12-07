@@ -1,0 +1,1135 @@
+[
+    {
+        "id": "TC-US-01-001",
+        "user_story": "US-01",
+        "objective": "Verify successful login when entering valid credentials",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "standard_user",
+            "password": "secret_sauce"
+        },
+        "steps": [
+            "Enter valid username 'standard_user' into the username field.",
+            "Enter valid password into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "User is successfully authenticated and redirected to the products page.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-01-002",
+        "user_story": "US-01",
+        "objective": "Verify error message is displayed when logging in with an incorrect password",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "standard_user",
+            "password": "wrong_password"
+        },
+        "steps": [
+            "Enter valid username 'standard_user' into the username field.",
+            "Enter incorrect password 'wrong_password' into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "An error message indicating an incorrect password is displayed.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-01-003",
+        "user_story": "US-01",
+        "objective": "Verify required-field error when username field is left empty",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "",
+            "password": "valid_password"
+        },
+        "steps": [
+            "Leave the username field empty.",
+            "Enter valid password into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "A required-field error message for the username is displayed.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-01-004",
+        "user_story": "US-01",
+        "objective": "Verify required-field error when password field is left empty",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "standard_user",
+            "password": ""
+        },
+        "steps": [
+            "Enter valid username 'standard_user' into the username field.",
+            "Leave the password field empty.",
+            "Click the Login button."
+        ],
+        "expected_result": "A required-field error message for the password is displayed.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-01-005",
+        "user_story": "US-01",
+        "objective": "Verify required-field error when both username and password fields are left empty",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "",
+            "password": ""
+        },
+        "steps": [
+            "Leave the username field empty.",
+            "Leave the password field empty.",
+            "Click the Login button."
+        ],
+        "expected_result": "Required-field error messages for mandatory fields are displayed.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-01-006",
+        "user_story": "US-01",
+        "objective": "Verify that a locked-out user cannot log in to the application",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "locked_out_user",
+            "password": "valid_password"
+        },
+        "steps": [
+            "Enter locked-out username 'locked_out_user' into the username field.",
+            "Enter password into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "The user is rejected and cannot log in to the application.",
+        "type": "negative",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-01-007",
+        "user_story": "US-01",
+        "objective": "Verify that an unknown username cannot access the application",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "unknown_user",
+            "password": "valid_password"
+        },
+        "steps": [
+            "Enter unknown username 'unknown_user' into the username field.",
+            "Enter password into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "Access is denied and the user cannot enter the application.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-01-008",
+        "user_story": "US-01",
+        "objective": "Verify login rejection when using an unknown username with an incorrect password",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "unknown_user",
+            "password": "wrong_password"
+        },
+        "steps": [
+            "Enter unknown username 'unknown_user' into the username field.",
+            "Enter incorrect password 'wrong_password' into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "Access is denied and the user cannot access the application.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-01-009",
+        "user_story": "US-01",
+        "objective": "Verify that a locked-out user is rejected when attempting login with an incorrect password",
+        "preconditions": "The application is accessible and the user is on the login page.",
+        "test_data": {
+            "username": "locked_out_user",
+            "password": "wrong_password"
+        },
+        "steps": [
+            "Enter locked-out username 'locked_out_user' into the username field.",
+            "Enter incorrect password 'wrong_password' into the password field.",
+            "Click the Login button."
+        ],
+        "expected_result": "The user is rejected and cannot log in.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-02-001",
+        "user_story": "US-02",
+        "objective": "Verify that available products are displayed on the products page for an authenticated user.",
+        "preconditions": "The user is successfully logged in and navigated to the products page.",
+        "test_data": {},
+        "steps": [
+            "Navigate to the products page.",
+            "Observe the displayed product catalog."
+        ],
+        "expected_result": "The products page successfully displays all available products.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-02-002",
+        "user_story": "US-02",
+        "objective": "Verify that each product item displays its name, image, description, and price.",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {},
+        "steps": [
+            "Inspect individual product items displayed on the products page."
+        ],
+        "expected_result": "Each product card displays its name, image, description, and price correctly.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-02-003",
+        "user_story": "US-02",
+        "objective": "Verify that products can be sorted by name in ascending order (A to Z).",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {
+            "sorting_option": "Name (A to Z)"
+        },
+        "steps": [
+            "Select 'Name (A to Z)' from the sorting options dropdown."
+        ],
+        "expected_result": "The product list updates to display items sorted alphabetically by name from A to Z.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-02-004",
+        "user_story": "US-02",
+        "objective": "Verify that products can be sorted by name in descending order (Z to A).",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {
+            "sorting_option": "Name (Z to A)"
+        },
+        "steps": [
+            "Select 'Name (Z to A)' from the sorting options dropdown."
+        ],
+        "expected_result": "The product list updates to display items sorted in reverse alphabetical order by name from Z to A.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-02-005",
+        "user_story": "US-02",
+        "objective": "Verify that products can be sorted by price from low to high.",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {
+            "sorting_option": "Price (low to high)"
+        },
+        "steps": [
+            "Select 'Price (low to high)' from the sorting options dropdown."
+        ],
+        "expected_result": "The product list updates to display items sorted by price in ascending order.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-02-006",
+        "user_story": "US-02",
+        "objective": "Verify that products can be sorted by price from high to low.",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {
+            "sorting_option": "Price (high to low)"
+        },
+        "steps": [
+            "Select 'Price (high to low)' from the sorting options dropdown."
+        ],
+        "expected_result": "The product list updates to display items sorted by price in descending order.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-02-007",
+        "user_story": "US-02",
+        "objective": "Verify that dynamically changing the sorting option updates the product display order correctly.",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {
+            "initial_option": "Name (A to Z)",
+            "new_option": "Price (low to high)"
+        },
+        "steps": [
+            "Select 'Name (A to Z)' sorting option and verify products are sorted A to Z.",
+            "Select 'Price (low to high)' sorting option."
+        ],
+        "expected_result": "The product ordering dynamically updates from name (A to Z) to price (low to high) correctly.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-07"
+    },
+    {
+        "id": "TC-US-02-008",
+        "user_story": "US-02",
+        "objective": "Verify that an unauthenticated user cannot access the products page.",
+        "preconditions": "The user is not logged in.",
+        "test_data": {},
+        "steps": [
+            "Attempt to navigate directly to the products page URL."
+        ],
+        "expected_result": "Access is denied, and the products page is not displayed to the unauthenticated user.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-02-009",
+        "user_story": "US-02",
+        "objective": "Verify repeated sort option changes update product ordering accurately across multiple transitions.",
+        "preconditions": "The user is successfully logged in. The products page is displayed.",
+        "test_data": {
+            "first_option": "Price (high to low)",
+            "second_option": "Name (Z to A)"
+        },
+        "steps": [
+            "Select 'Price (high to low)' sorting option.",
+            "Verify products are sorted by price descending.",
+            "Select 'Name (Z to A)' sorting option."
+        ],
+        "expected_result": "The product order re-renders correctly matching the newly selected criterion 'Name (Z to A)'.",
+        "type": "positive",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-07"
+    },
+    {
+        "id": "TC-US-03-001",
+        "user_story": "US-03",
+        "objective": "Verify selecting a product opens its details page",
+        "preconditions": "The user is logged in and the products page is displayed.",
+        "test_data": {
+            "sample_product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Locate 'Sauce Labs Backpack' on the products page.",
+            "Click on the product name or image."
+        ],
+        "expected_result": "The details page for 'Sauce Labs Backpack' opens successfully.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-03-002",
+        "user_story": "US-03",
+        "objective": "Verify the product details page displays the correct product name",
+        "preconditions": "The user is logged in and has opened the product details page for 'Sauce Labs Backpack'.",
+        "test_data": {
+            "expected_name": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Inspect the product title header displayed on the details page."
+        ],
+        "expected_result": "The product name displayed accurately reads 'Sauce Labs Backpack'.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-03-003",
+        "user_story": "US-03",
+        "objective": "Verify the product details page displays the correct product description",
+        "preconditions": "The user is logged in and has opened the product details page for 'Sauce Labs Backpack'.",
+        "test_data": {
+            "sample_product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Observe the description field on the product details page."
+        ],
+        "expected_result": "The product details page displays the correct description corresponding to 'Sauce Labs Backpack'.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-03-004",
+        "user_story": "US-03",
+        "objective": "Verify the product details page displays the correct product image and catalog price",
+        "preconditions": "The user is logged in and on the products page.",
+        "test_data": {
+            "sample_product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Note the price and image of 'Sauce Labs Backpack' on the catalog page.",
+            "Click on 'Sauce Labs Backpack' to open details page.",
+            "Verify displayed image and price against catalog values."
+        ],
+        "expected_result": "The details page displays the correct image and a price matching the catalog price.",
+        "type": "positive",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-03-005",
+        "user_story": "US-03",
+        "objective": "Verify user can return to the products catalog from the details page",
+        "preconditions": "The user is logged in and viewing the product details page.",
+        "test_data": {},
+        "steps": [
+            "Click the 'Back to products' button on the details page."
+        ],
+        "expected_result": "The product details page closes and the user is navigated back to the products catalog.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-03-006",
+        "user_story": "US-03",
+        "objective": "Verify user can add a product to the cart from its details page",
+        "preconditions": "The user is logged in and viewing the product details page for 'Sauce Labs Backpack'.",
+        "test_data": {
+            "sample_product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Click the 'Add to cart' button on the product details page."
+        ],
+        "expected_result": "The product is added to the cart and the cart indicator updates accordingly.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-03-007",
+        "user_story": "US-03",
+        "objective": "Verify unauthenticated user cannot access product details",
+        "preconditions": "The user is not logged in.",
+        "test_data": {
+            "target_url": "/product-details?id=1"
+        },
+        "steps": [
+            "Attempt to navigate directly to the product details URL without logging in."
+        ],
+        "expected_result": "Access is denied and the unauthenticated user is unable to view product details.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-03-008",
+        "user_story": "US-03",
+        "objective": "Verify product details displayed for a secondary valid catalog product",
+        "preconditions": "The user is logged in and the products page is displayed.",
+        "test_data": {
+            "sample_product": "Sauce Labs Bike Light"
+        },
+        "steps": [
+            "Select 'Sauce Labs Bike Light' from the product catalog page.",
+            "Verify the details page displays correct image and price for 'Sauce Labs Bike Light'."
+        ],
+        "expected_result": "The details page correctly opens with information corresponding specifically to 'Sauce Labs Bike Light'.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-03-009",
+        "user_story": "US-03",
+        "objective": "Verify navigation attempt to non-existent product details page ID",
+        "preconditions": "The user is logged in.",
+        "test_data": {
+            "invalid_product_id": "999999"
+        },
+        "steps": [
+            "Navigate to product details page URL using non-existent product ID '999999'."
+        ],
+        "expected_result": "The system handles the invalid product ID gracefully without displaying invalid data.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-04-001",
+        "user_story": "US-04",
+        "objective": "Verify adding a single product to the cart",
+        "preconditions": "The user is logged in. The products page is displayed.",
+        "test_data": {
+            "product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Navigate to the products page.",
+            "Click the 'Add to Cart' button for 'Sauce Labs Backpack'."
+        ],
+        "expected_result": "The product 'Sauce Labs Backpack' is added to the cart.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-04-002",
+        "user_story": "US-04",
+        "objective": "Verify the cart icon displays the correct item count after adding an item",
+        "preconditions": "The user is logged in. The products page is displayed. Cart is currently empty.",
+        "test_data": {
+            "product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Navigate to the products page.",
+            "Click 'Add to Cart' for 'Sauce Labs Backpack'.",
+            "Observe the cart icon on the header."
+        ],
+        "expected_result": "The cart icon displays a badge count of 1.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-04-003",
+        "user_story": "US-04",
+        "objective": "Verify that the selected product appears in the cart page view",
+        "preconditions": "The user is logged in. The products page is displayed.",
+        "test_data": {
+            "product": "Sauce Labs Bike Light"
+        },
+        "steps": [
+            "Click 'Add to Cart' for 'Sauce Labs Bike Light'.",
+            "Click on the cart icon to open the cart page."
+        ],
+        "expected_result": "The cart page opens and displays 'Sauce Labs Bike Light' in the list.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-04-004",
+        "user_story": "US-04",
+        "objective": "Verify adding multiple different products to the cart",
+        "preconditions": "The user is logged in. The products page is displayed.",
+        "test_data": {
+            "product_1": "Sauce Labs Backpack",
+            "product_2": "Sauce Labs Bike Light",
+            "product_3": "Sauce Labs Bolt T-Shirt"
+        },
+        "steps": [
+            "Click 'Add to Cart' for 'Sauce Labs Backpack'.",
+            "Click 'Add to Cart' for 'Sauce Labs Bike Light'.",
+            "Click 'Add to Cart' for 'Sauce Labs Bolt T-Shirt'.",
+            "Navigate to the cart page."
+        ],
+        "expected_result": "All three products ('Sauce Labs Backpack', 'Sauce Labs Bike Light', 'Sauce Labs Bolt T-Shirt') are listed in the cart.",
+        "type": "positive",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-04-005",
+        "user_story": "US-04",
+        "objective": "Verify removing a product from the cart via the cart view",
+        "preconditions": "The user is logged in. 'Sauce Labs Backpack' is in the cart.",
+        "test_data": {
+            "product": "Sauce Labs Backpack"
+        },
+        "steps": [
+            "Navigate to the cart page.",
+            "Click the 'Remove' button next to 'Sauce Labs Backpack'."
+        ],
+        "expected_result": "The product 'Sauce Labs Backpack' is removed and no longer visible in the cart.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-04-006",
+        "user_story": "US-04",
+        "objective": "Verify the cart count updates dynamically after adding and removing items",
+        "preconditions": "The user is logged in. Cart count is initially 0.",
+        "test_data": {
+            "product_1": "Sauce Labs Backpack",
+            "product_2": "Sauce Labs Bike Light"
+        },
+        "steps": [
+            "Add 'Sauce Labs Backpack' to cart.",
+            "Add 'Sauce Labs Bike Light' to cart.",
+            "Verify cart count displays 2.",
+            "Remove 'Sauce Labs Backpack' from cart.",
+            "Observe the cart count badge."
+        ],
+        "expected_result": "The cart count badge updates from 2 to 1.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-04-007",
+        "user_story": "US-04",
+        "objective": "Verify the cart page displays accurate product names and prices",
+        "preconditions": "The user is logged in. The products page is displayed.",
+        "test_data": {
+            "product_1": "Sauce Labs Backpack",
+            "product_2": "Sauce Labs Bolt T-Shirt"
+        },
+        "steps": [
+            "Add 'Sauce Labs Backpack' and 'Sauce Labs Bolt T-Shirt' to cart.",
+            "Navigate to the cart page.",
+            "Inspect the product details displayed in the list."
+        ],
+        "expected_result": "The cart displays the exact product names and corresponding prices matching the selected products.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-07"
+    },
+    {
+        "id": "TC-US-04-008",
+        "user_story": "US-04",
+        "objective": "Verify continuing shopping after viewing the cart returns user to products page",
+        "preconditions": "The user is logged in. The user is currently viewing the cart page.",
+        "test_data": {},
+        "steps": [
+            "Navigate to the cart page.",
+            "Click the 'Continue Shopping' button."
+        ],
+        "expected_result": "The user is navigated back to the products page.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-08"
+    },
+    {
+        "id": "TC-US-04-009",
+        "user_story": "US-04",
+        "objective": "Verify removed product does not display in cart after cart page refresh",
+        "preconditions": "The user is logged in. Cart contains 'Sauce Labs Bike Light'.",
+        "test_data": {
+            "product": "Sauce Labs Bike Light"
+        },
+        "steps": [
+            "Navigate to the cart page.",
+            "Click 'Remove' for 'Sauce Labs Bike Light'.",
+            "Refresh the web page."
+        ],
+        "expected_result": "The cart does not display the removed product 'Sauce Labs Bike Light' after refresh.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-05-001",
+        "user_story": "US-05",
+        "objective": "Verify that the checkout information page is displayed after selecting checkout.",
+        "preconditions": "The user is logged in, has at least one product in the shopping cart, and selected checkout.",
+        "test_data": {},
+        "steps": [
+            "Navigate to the shopping cart.",
+            "Click the checkout button."
+        ],
+        "expected_result": "The checkout information page is successfully displayed.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-05-002",
+        "user_story": "US-05",
+        "objective": "Verify that the user can enter values into first name, last name, and postal code fields.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "John",
+            "last_name": "Smith",
+            "postal_code": "10001"
+        },
+        "steps": [
+            "Enter 'John' into the First Name field.",
+            "Enter 'Smith' into the Last Name field.",
+            "Enter '10001' into the Postal Code field."
+        ],
+        "expected_result": "All three fields accept and display the entered information.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-05-003",
+        "user_story": "US-05",
+        "objective": "Verify that providing valid customer information allows continuing checkout.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "John",
+            "last_name": "Smith",
+            "postal_code": "10001"
+        },
+        "steps": [
+            "Enter 'John' into the First Name field.",
+            "Enter 'Smith' into the Last Name field.",
+            "Enter '10001' into the Postal Code field.",
+            "Click the Continue button."
+        ],
+        "expected_result": "The user successfully proceeds to the next step of the checkout process.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-05-004",
+        "user_story": "US-05",
+        "objective": "Verify validation error when First Name is empty.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "",
+            "last_name": "Smith",
+            "postal_code": "10001"
+        },
+        "steps": [
+            "Leave the First Name field empty.",
+            "Enter 'Smith' into the Last Name field.",
+            "Enter '10001' into the Postal Code field.",
+            "Click the Continue button."
+        ],
+        "expected_result": "A validation error is displayed indicating that First Name is required, and checkout does not continue.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-05-005",
+        "user_story": "US-05",
+        "objective": "Verify validation error when Last Name is empty.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "John",
+            "last_name": "",
+            "postal_code": "10001"
+        },
+        "steps": [
+            "Enter 'John' into the First Name field.",
+            "Leave the Last Name field empty.",
+            "Enter '10001' into the Postal Code field.",
+            "Click the Continue button."
+        ],
+        "expected_result": "A validation error is displayed indicating that Last Name is required, and checkout does not continue.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-05-006",
+        "user_story": "US-05",
+        "objective": "Verify validation error when Postal Code is empty.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "John",
+            "last_name": "Smith",
+            "postal_code": ""
+        },
+        "steps": [
+            "Enter 'John' into the First Name field.",
+            "Enter 'Smith' into the Last Name field.",
+            "Leave the Postal Code field empty.",
+            "Click the Continue button."
+        ],
+        "expected_result": "A validation error is displayed indicating that Postal Code is required, and checkout does not continue.",
+        "type": "negative",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-05-007",
+        "user_story": "US-05",
+        "objective": "Verify that cancelling checkout returns the user to the previous page.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {},
+        "steps": [
+            "Click the Cancel button."
+        ],
+        "expected_result": "The checkout process is cancelled and the user returns to the previous page.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-07"
+    },
+    {
+        "id": "TC-US-05-008",
+        "user_story": "US-05",
+        "objective": "Verify system behavior when all mandatory fields are submitted empty.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "",
+            "last_name": "",
+            "postal_code": ""
+        },
+        "steps": [
+            "Leave First Name field empty.",
+            "Leave Last Name field empty.",
+            "Leave Postal Code field empty.",
+            "Click the Continue button."
+        ],
+        "expected_result": "Validation error messages are displayed and checkout cannot continue.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-05-009",
+        "user_story": "US-05",
+        "objective": "Verify decision table combination when only Postal Code is missing.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "John",
+            "last_name": "Smith",
+            "postal_code": ""
+        },
+        "steps": [
+            "Enter 'John' into the First Name field.",
+            "Enter 'Smith' into the Last Name field.",
+            "Leave Postal Code field empty.",
+            "Click the Continue button."
+        ],
+        "expected_result": "A validation error is displayed for missing postal code, preventing checkout continuation.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-05-010",
+        "user_story": "US-05",
+        "objective": "Verify decision table combination when both Last Name and Postal Code are missing.",
+        "preconditions": "The user is on the checkout information page.",
+        "test_data": {
+            "first_name": "John",
+            "last_name": "",
+            "postal_code": ""
+        },
+        "steps": [
+            "Enter 'John' into the First Name field.",
+            "Leave Last Name field empty.",
+            "Leave Postal Code field empty.",
+            "Click the Continue button."
+        ],
+        "expected_result": "Validation errors are displayed for the missing required fields, preventing checkout continuation.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-06-001",
+        "user_story": "US-06",
+        "objective": "Verify that the checkout overview page displays the selected products.",
+        "preconditions": "The user is logged in, shopping cart contains 'Sauce Labs Backpack', valid checkout info entered, and overview page is displayed.",
+        "test_data": {
+            "sample_product": "Sauce Labs Backpack",
+            "quantity": 1
+        },
+        "steps": [
+            "Navigate to the checkout overview page.",
+            "Verify the list of displayed products."
+        ],
+        "expected_result": "The overview page correctly displays 'Sauce Labs Backpack'.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-06-002",
+        "user_story": "US-06",
+        "objective": "Verify that the overview page displays the correct price for selected items.",
+        "preconditions": "The user is logged in, shopping cart contains 'Sauce Labs Backpack', valid checkout info entered, and overview page is displayed.",
+        "test_data": {
+            "sample_product": "Sauce Labs Backpack",
+            "expected_price": 29.99
+        },
+        "steps": [
+            "Navigate to the checkout overview page.",
+            "Check the unit price displayed for 'Sauce Labs Backpack'."
+        ],
+        "expected_result": "The displayed price matches the correct item price of $29.99.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-06-003",
+        "user_story": "US-06",
+        "objective": "Verify that the subtotal calculation is correct for the items in the order.",
+        "preconditions": "The user is logged in, cart contains 1 unit of 'Sauce Labs Backpack' at $29.99, overview page is displayed.",
+        "test_data": {
+            "item_price": 29.99,
+            "quantity": 1,
+            "expected_subtotal": 29.99
+        },
+        "steps": [
+            "Navigate to the summary section on the checkout overview page.",
+            "Verify the calculated subtotal amount."
+        ],
+        "expected_result": "The subtotal is accurately calculated and displayed as $29.99.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-06-004",
+        "user_story": "US-06",
+        "objective": "Verify that the tax and total are calculated correctly based on subtotal plus tax.",
+        "preconditions": "The user is logged in, checkout overview page is displayed with a subtotal of $29.99.",
+        "test_data": {
+            "subtotal": 29.99,
+            "tax": 2.4,
+            "expected_total": 32.39
+        },
+        "steps": [
+            "Inspect the tax amount displayed on the overview page.",
+            "Inspect the total amount displayed on the overview page.",
+            "Verify that Total equals Subtotal plus Tax."
+        ],
+        "expected_result": "Tax is displayed as $2.40 and Total is accurately displayed as $32.39.",
+        "type": "positive",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-06-005",
+        "user_story": "US-06",
+        "objective": "Verify that the user can cancel the order process from the overview page.",
+        "preconditions": "The user is logged in, cart has items, valid checkout info entered, and overview page is displayed.",
+        "test_data": {
+            "action": "Cancel"
+        },
+        "steps": [
+            "Locate the Cancel button on the checkout overview page.",
+            "Click the Cancel button."
+        ],
+        "expected_result": "The order process is cancelled, order is not completed, and user is navigated away from overview page.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-06-006",
+        "user_story": "US-06",
+        "objective": "Verify that selecting the Finish button completes the order.",
+        "preconditions": "The user is logged in, cart contains items, valid checkout info entered, overview page is displayed.",
+        "test_data": {
+            "action": "Finish"
+        },
+        "steps": [
+            "Locate the Finish button on the checkout overview page.",
+            "Click the Finish button."
+        ],
+        "expected_result": "The order is submitted and marked as completed.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-06-007",
+        "user_story": "US-06",
+        "objective": "Verify that a confirmation message is displayed following successful order completion.",
+        "preconditions": "The user is on the checkout overview page.",
+        "test_data": {
+            "action": "Finish"
+        },
+        "steps": [
+            "Click the Finish button on the checkout overview page.",
+            "Observe the confirmation page displayed."
+        ],
+        "expected_result": "A completion confirmation message is displayed to the user.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-07"
+    },
+    {
+        "id": "TC-US-06-008",
+        "user_story": "US-06",
+        "objective": "Verify that the cart is cleared after successful order completion.",
+        "preconditions": "The user is on the checkout overview page with products in cart.",
+        "test_data": {
+            "action": "Finish"
+        },
+        "steps": [
+            "Click the Finish button to complete the order.",
+            "Navigate to or inspect the shopping cart status."
+        ],
+        "expected_result": "The shopping cart is empty with zero items remaining.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-08"
+    },
+    {
+        "id": "TC-US-06-009",
+        "user_story": "US-06",
+        "objective": "Verify that an order is not completed and cart is not cleared if the user cancels.",
+        "preconditions": "The user is logged in, shopping cart contains 'Sauce Labs Backpack', overview page is displayed.",
+        "test_data": {
+            "action": "Cancel"
+        },
+        "steps": [
+            "Click the Cancel button on the checkout overview page.",
+            "Check the shopping cart status."
+        ],
+        "expected_result": "The order is not completed and the item 'Sauce Labs Backpack' remains in the cart.",
+        "type": "negative",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-07-001",
+        "user_story": "US-07",
+        "objective": "Verify that a logged-in user can successfully open the navigation menu.",
+        "preconditions": "The application is accessible and the user is logged in.",
+        "test_data": {
+            "username": "standard_user"
+        },
+        "steps": [
+            "Locate the menu icon on the application header.",
+            "Click on the navigation menu icon."
+        ],
+        "expected_result": "The navigation menu opens displaying available navigation links.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-01"
+    },
+    {
+        "id": "TC-US-07-002",
+        "user_story": "US-07",
+        "objective": "Verify that a user can navigate to the products page using the navigation menu.",
+        "preconditions": "The application is accessible, user is logged in, and the navigation menu is open.",
+        "test_data": {
+            "username": "standard_user",
+            "target_page": "inventory.html"
+        },
+        "steps": [
+            "Open the navigation menu.",
+            "Click on the All Items/Products link."
+        ],
+        "expected_result": "The application navigates to the products page (inventory.html).",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-02"
+    },
+    {
+        "id": "TC-US-07-003",
+        "user_story": "US-07",
+        "objective": "Verify that a logged-in user can log out successfully.",
+        "preconditions": "The application is accessible, user is logged in, and navigation menu is open.",
+        "test_data": {
+            "username": "standard_user"
+        },
+        "steps": [
+            "Open the navigation menu.",
+            "Click on the Logout menu item."
+        ],
+        "expected_result": "The current authenticated user session is ended.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-03"
+    },
+    {
+        "id": "TC-US-07-004",
+        "user_story": "US-07",
+        "objective": "Verify that logging out redirects the user to the login page.",
+        "preconditions": "The user is currently logged into the application.",
+        "test_data": {
+            "username": "standard_user"
+        },
+        "steps": [
+            "Open the navigation menu.",
+            "Click on the Logout button."
+        ],
+        "expected_result": "The application redirects the user to the login page.",
+        "type": "positive",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-04"
+    },
+    {
+        "id": "TC-US-07-005",
+        "user_story": "US-07",
+        "objective": "Verify that a logged-out user cannot access protected pages directly via URL.",
+        "preconditions": "The user was logged in and has completed logging out.",
+        "test_data": {
+            "protected_page": "inventory.html"
+        },
+        "steps": [
+            "Enter the direct URL for inventory.html into the browser address bar.",
+            "Press Enter to navigate to the page."
+        ],
+        "expected_result": "Access to inventory.html is denied and the user cannot view the protected page.",
+        "type": "negative",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-07-006",
+        "user_story": "US-07",
+        "objective": "Verify that an unauthenticated user cannot access protected pages directly without prior login.",
+        "preconditions": "The application is accessible and no active session exists.",
+        "test_data": {
+            "protected_page": "inventory.html"
+        },
+        "steps": [
+            "Navigate directly to the URL of the protected page (inventory.html)."
+        ],
+        "expected_result": "The user is prevented from accessing inventory.html due to lack of authentication.",
+        "type": "negative",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-05"
+    },
+    {
+        "id": "TC-US-07-007",
+        "user_story": "US-07",
+        "objective": "Verify that a logged-in user can reset application state via the Reset App State menu option.",
+        "preconditions": "The application is accessible and user is logged in.",
+        "test_data": {
+            "username": "standard_user",
+            "option": "Reset App State"
+        },
+        "steps": [
+            "Open the navigation menu.",
+            "Click on the Reset App State menu option."
+        ],
+        "expected_result": "The application resets and clears the relevant shopping state.",
+        "type": "positive",
+        "technique": "equivalence partitioning",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-07-008",
+        "user_story": "US-07",
+        "objective": "Verify state transition when clearing active shopping state using Reset App State.",
+        "preconditions": "User is logged in and has modified the application's shopping state.",
+        "test_data": {
+            "username": "standard_user"
+        },
+        "steps": [
+            "Open the navigation menu.",
+            "Select the Reset App State option."
+        ],
+        "expected_result": "The relevant shopping state is cleared completely as per business rules.",
+        "type": "positive",
+        "technique": "decision table testing",
+        "acceptance_criterion": "AC-06"
+    },
+    {
+        "id": "TC-US-07-009",
+        "user_story": "US-07",
+        "objective": "Verify that using browser back navigation after logout does not allow access to protected pages.",
+        "preconditions": "User has logged out and was redirected to the login page.",
+        "test_data": {
+            "protected_page": "inventory.html"
+        },
+        "steps": [
+            "Click the browser's Back button."
+        ],
+        "expected_result": "The protected page cannot be accessed because the session was ended.",
+        "type": "negative",
+        "technique": "state transition testing",
+        "acceptance_criterion": "AC-05"
+    }
+]
