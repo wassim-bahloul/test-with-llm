@@ -1,178 +1,191 @@
- # Test-with-LLM
+# StoryTest AI
 
- An AI-assisted web test automation project for the SauceDemo storefront. It combines Gemini-generated test cases, JSON-based test case validation, Selenium automation, and pytest reporting with a local browser dashboard for running test suites.
+**From user stories to running browser tests, with an LLM in the loop.**
 
- ## Features
+StoryTest AI turns plain user stories into executable end-to-end tests for the [SauceDemo](https://www.saucedemo.com/) storefront. Google Gemini drafts the test cases, a validator checks them against a schema and the stories' acceptance criteria, and Selenium runs the approved ones in a real browser. A local dashboard lets you launch suites and watch results live.
 
- - Generates test cases from structured user stories using Gemini
- - Validates generated cases against a Pydantic schema and acceptance criteria
- - Separates valid and rejected test cases into JSON files
- - Executes JSON-driven Selenium tests against `https://www.saucedemo.com/`
- - Covers login, product catalog, cart, checkout, navigation, responsive behavior, cross-browser behavior, and basic robustness/performance
- - Runs Chrome, Firefox, or Edge through a shared pytest fixture
- - Provides an interactive local dashboard with suite selection and HTML/XML reports
+```mermaid
+flowchart LR
+    A[User stories<br/>requirements/*.json] --> B[Gemini<br/>generate_tests.py]
+    B --> C[generated.json]
+    C --> D[Validator<br/>validate.py]
+    D -->|valid| E[automatically_validated.json]
+    D -->|invalid| F[rejected.json]
+    E --> G[Selenium + pytest]
+    G --> H[HTML / JUnit reports<br/>and dashboard]
+```
 
- ## Project structure
+## Highlights
 
- ```text
- automation/
-   engine/          Test case translation, execution, and verification
-   pages/           Selenium Page Object classes
-   tests/           pytest suites and the JSON test runner
-   utils/           Driver factory and test case loader
- generator/
-   generate_tests.py  Generate test cases from user stories
-   llm_client.py      Gemini API client
-   prompts.py         Prompt templates
-   schema.py          Pydantic test case schema
-   validate.py        Structural and requirement validation
- requirements/      Source user stories and acceptance criteria
- testcases/         Generated and validated test case JSON files
- reports/           Generated HTML and JUnit report output
- dashboard.py       Local test dashboard and suite runner
- conftest.py        pytest CLI options and Selenium fixture
- ```
+- **LLM test design:** Gemini writes positive and negative test cases for each acceptance criterion, naming the test technique it used.
+- **Validation:** every generated case is checked for schema, unique ID, a known user story and acceptance criterion, and non-empty steps before it can run.
+- **JSON-driven execution:** a translator maps each case's natural-language steps to Selenium page-object actions, and a verifier checks the expected result.
+- **Four test suites:** functional, cross-browser, responsive and performance/robustness.
+- **Three browsers:** Chrome, Firefox and Edge through one pytest option.
+- **Live dashboard:** run any suite from your browser and follow pass/fail counts and logs as they happen.
 
- ## Requirements
+## Covered user stories
 
- - Python 3.10 or newer
- - Chrome, Firefox, or Microsoft Edge
- - A Gemini API key
- - Internet access for SauceDemo and Gemini
+| ID | Story |
+| --- | --- |
+| US-01 | Login |
+| US-02 | Product catalog |
+| US-03 | Product details |
+| US-04 | Shopping cart |
+| US-05 | Checkout information |
+| US-06 | Order completion |
+| US-07 | Navigation and session |
 
- ## Installation
+## Project structure
 
- Clone the repository and create a virtual environment:
+```text
+automation/
+  engine/           translator.py, executor.py, verifier.py: turn JSON cases into browser actions and checks
+  pages/            Selenium page objects (login, inventory, product, cart, checkout)
+  tests/            pytest suites, including the JSON test runner
+  utils/            Browser driver factory and test case loader
+generator/
+  generate_tests.py Generate test cases from user stories with Gemini
+  llm_client.py     Gemini API client
+  prompts.py        Prompt templates
+  schema.py         Pydantic test case schema
+  validate.py       Schema and requirement validation
+requirements/       User stories and acceptance criteria (JSON)
+testcases/          Generated, validated and rejected test cases (JSON)
+dashboard.py        Local test dashboard
+conftest.py         pytest --browser option and Selenium driver fixture
+pytest.ini          Suite markers
+```
 
- ```bash
- git clone https://github.com/wassim-bahloul/test-with-llm.git
- cd test-with-llm
+## Getting started
 
- python -m venv .venv
+### Prerequisites
 
- # Windows
- .venv\Scripts\activate
+- Python 3.10 or newer
+- Chrome, Firefox or Microsoft Edge
+- Internet access (SauceDemo and the Gemini API)
+- A [Gemini API key](https://aistudio.google.com/apikey), needed only to generate new test cases
 
- # macOS/Linux
- source .venv/bin/activate
+### Install
 
- python -m pip install --upgrade pip
- pip install -r requirements.txt
- ```
+```bash
+git clone https://github.com/wassim-bahloul/test-with-llm.git
+cd test-with-llm
 
- Create a `.env` file in the project root:
+python -m venv .venv
 
- ```dotenv
- GEMINI_API_KEY=your_api_key_here
- ```
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
 
- The `.env` file is ignored by Git. Never commit API keys or credentials.
+pip install -r requirements.txt
+```
 
- ## Generate test cases
+To generate test cases, create a `.env` file in the project root:
 
- 1. Update or add user stories in `requirements/*.json`.
- 2. Generate test cases with Gemini:
+```dotenv
+GEMINI_API_KEY=your_api_key_here
+```
 
- ```bash
- python generator/generate_tests.py
- ```
+`.env` is ignored by Git. Never commit API keys.
 
- Generated cases are written to `testcases/generated.json`.
+## Usage
 
- Validate and classify them:
+### 1. Generate test cases
 
- ```bash
- python generator/validate.py
- ```
+Edit or add user stories in `requirements/`, then run from the project root:
 
- Validation writes:
+```bash
+python -m generator.generate_tests
+```
 
- - `testcases/automatically_validated.json` for valid cases
- - `testcases/rejected.json` for invalid cases
+The cases are written to `testcases/generated.json`.
 
- The JSON runner loads `testcases/automatically_validated.json`. Add or review manually validated cases as needed before running broader suites.
+### 2. Validate them
 
- ## Run tests
+```bash
+python -m generator.validate
+```
 
- Run the complete pytest suite in Chrome:
+Valid cases go to `testcases/automatically_validated.json` and invalid ones to `testcases/rejected.json`, each with the reasons it failed. Review the results before running broader suites.
 
- ```bash
- pytest
- ```
+> Run both commands with `python -m` from the project root. Running the files directly (`python generator/validate.py`) fails, because the scripts import from the `generator` package.
 
- Select a browser:
+### 3. Run the tests
 
- ```bash
- pytest --browser chrome
- pytest --browser firefox
- pytest --browser edge
- ```
+```bash
+pytest                                   # everything, in Chrome
+pytest --browser firefox                 # pick a browser: chrome, firefox, edge
+pytest -m functional                     # one suite (see the table below)
+pytest automation/tests/test_json_runner.py
+pytest -n auto                           # in parallel
+pytest --html=reports/report.html --self-contained-html
+```
 
- Run a marked suite:
+### 4. Or use the dashboard
 
- ```bash
- pytest -m functional
- pytest -m crossbrowser
- pytest -m responsive
- pytest -m performance
- ```
+```bash
+python dashboard.py
+```
 
- Run one test file:
+It opens <http://127.0.0.1:8765/>, where you can run all tests or a single suite and follow pass/fail counts and logs live.
 
- ```bash
- pytest automation/tests/test_json_runner.py --browser chrome
- ```
+## Test suites
 
- Generate an HTML report:
+| Marker | What it covers |
+| --- | --- |
+| `functional` | JSON-driven end-to-end SauceDemo workflows |
+| `crossbrowser` | Login and cart/checkout flows across browsers |
+| `responsive` | Login page layout at mobile, tablet, laptop and desktop sizes |
+| `performance` | Page load time, repeated cart operations and invalid-login handling |
 
- ```bash
- pytest --html=reports/report.html --self-contained-html
- ```
+## Test case format
 
- Run tests in parallel:
+Each generated case follows the schema in `generator/schema.py`. A real case from `testcases/automatically_validated.json`:
 
- ```bash
- pytest -n auto
- ```
+```json
+{
+  "id": "TC-US-01-001",
+  "user_story": "US-01",
+  "objective": "Verify successful login when entering valid credentials",
+  "preconditions": "The application is accessible and the user is on the login page.",
+  "test_data": { "username": "standard_user", "password": "secret_sauce" },
+  "steps": [
+    "Enter valid username 'standard_user' into the username field.",
+    "Enter valid password into the password field.",
+    "Click the Login button."
+  ],
+  "expected_result": "User is successfully authenticated and redirected to the products page.",
+  "type": "positive",
+  "technique": "equivalence partitioning",
+  "acceptance_criterion": "AC-01"
+}
+```
 
- ## Local dashboard
+## Tech stack
 
- Start the dashboard with:
+Python · Google Gemini (`google-genai`) · Pydantic · Selenium · pytest (pytest-html, pytest-xdist)
 
- ```bash
- python dashboard.py
- ```
+## Troubleshooting
 
- It opens `http://127.0.0.1:8765/` in your browser. From the dashboard you can run all tests or an individual functional, cross-browser, responsive, or performance suite and view live pass/fail counts and logs.
+| Problem | Fix |
+| --- | --- |
+| Browser or driver won't start | Install or update the chosen browser |
+| `GEMINI_API_KEY is missing` | Add the key to `.env` in the project root |
+| `ModuleNotFoundError: generator` | Run the generator with `python -m` from the project root |
+| No functional tests run | Run `python -m generator.validate` and check `testcases/automatically_validated.json` |
+| Selector or login errors | SauceDemo's page or test accounts may have changed. Update `automation/pages/` |
 
- ## Test suites
+## Contributing
 
- | Marker | Scope |
- | --- | --- |
- | `functional` | JSON-driven end-to-end SauceDemo workflows |
- | `crossbrowser` | Login and cart/checkout workflows across browsers |
- | `responsive` | Login page layout at mobile, tablet, laptop, and desktop sizes |
- | `performance` | Page load time, repeated cart operations, and invalid-login behavior |
+1. Create a feature branch.
+2. Add or update user stories, test cases or page objects.
+3. Run the relevant pytest suite.
+4. Open a pull request.
 
- ## Reports
+Don't commit `.env`, virtual environments, browser data or generated reports.
 
- HTML reports are stored in `reports/`. The dashboard can also produce JUnit XML output for test-result inspection.
+## License
 
- ## Troubleshooting
-
- - **Browser or driver fails to start:** install or update the selected browser and ensure it is available on `PATH`.
- - **Gemini generation fails:** verify `.env` contains `GEMINI_API_KEY` and that the key has access to the configured model.
- - **No generated cases are executed:** run `python generator/validate.py` and ensure valid cases are present in `testcases/automatically_validated.json`.
- - **SauceDemo is unreachable:** verify internet access and confirm the public demo site is available.
- - **Login or selector errors:** SauceDemo UI identifiers or test data may have changed.
-
- ## Contributing
-
- 1. Create a focused feature branch.
- 2. Add or update user stories, test cases, or Selenium page objects.
- 3. Run the relevant pytest suite before submitting changes.
- 4. Do not commit `.env`, virtual environments, browser data, or generated reports.
-
- ## License
-
- No license is currently declared. Add a `LICENSE` file if you intend to permit reuse, modification, or distribution.
+No license is declared yet. Add a `LICENSE` file to allow reuse, modification or distribution.
