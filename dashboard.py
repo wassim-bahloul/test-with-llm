@@ -320,6 +320,7 @@ def _run_tests(suite, run_id):
         "-q",
         "-s",
         "--tb=short",
+        "--color=no",
         "--browser=edge",
         f"--junitxml={report_path}",
     ]
