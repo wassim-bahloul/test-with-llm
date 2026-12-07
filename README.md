@@ -131,6 +131,15 @@ python dashboard.py
 
 It opens <http://127.0.0.1:8765/>, where you can run all tests or a single suite and follow pass/fail counts and logs live.
 
+![Dashboard after a passing Responsive run](docs/screenshots/dashboard-results.png)
+
+<details>
+<summary>On a phone-sized screen</summary>
+
+<img src="docs/screenshots/dashboard-mobile.png" alt="Dashboard on a phone-sized screen" width="320">
+
+</details>
+
 ## Test suites
 
 | Marker | What it covers |
